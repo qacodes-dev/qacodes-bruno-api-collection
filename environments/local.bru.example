@@ -1,0 +1,9 @@
+vars {
+  baseUrl: https://reqres.in/api
+  apiKey: reqres-free-v1
+  userId: 2
+  loginEmail: eve.holt@reqres.in
+  loginPassword: cityslicka
+  postTitle: Git-native API testing
+  postBody: Every request is a plain-text .bru file in the repo.
+}

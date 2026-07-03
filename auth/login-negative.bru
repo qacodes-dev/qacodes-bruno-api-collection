@@ -1,0 +1,39 @@
+meta {
+  name: Login (missing password)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{loginEmail}}"
+  }
+}
+
+tests {
+  test("status is 400 for a login missing the password", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("response body explains the missing field", function () {
+    const body = res.getBody();
+    expect(body).to.have.property("error");
+    expect(body.error).to.be.a("string").and.not.empty;
+  });
+}
+
+docs {
+  Negative auth case: a login with no `password` must be rejected with a
+  400 and an `error` message. Asserting the failure path keeps the auth
+  contract honest.
+}

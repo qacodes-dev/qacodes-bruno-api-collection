@@ -1,0 +1,51 @@
+meta {
+  name: Create Post
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "title": "{{postTitle}}",
+    "body": "{{postBody}}",
+    "userId": {{userId}}
+  }
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("response echoes the sent title", function () {
+    expect(res.getBody().title).to.equal(bru.getEnvVar("postTitle"));
+  });
+
+  test("response echoes the sent body", function () {
+    expect(res.getBody().body).to.equal(bru.getEnvVar("postBody"));
+  });
+
+  test("server assigns an id and createdAt", function () {
+    const body = res.getBody();
+    expect(body).to.have.property("id");
+    expect(body).to.have.property("createdAt");
+  });
+}
+
+docs {
+  Creates a post with a JSON body assembled from environment variables
+  (`postTitle`, `postBody`, `userId`) and reuses the `token` saved by
+  `auth/login.bru` in the `Authorization` header. reqres.in echoes the sent
+  fields back with a server-assigned `id` and `createdAt`.
+}

@@ -1,0 +1,20 @@
+{
+  "version": "1",
+  "name": "qacodes-bruno-api-collection",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git",
+    "results"
+  ],
+  "scripts": {
+    "flow": "sequential",
+    "moduleWhitelist": [
+      "fs",
+      "path"
+    ],
+    "filesystemAccess": {
+      "allow": true
+    }
+  }
+}

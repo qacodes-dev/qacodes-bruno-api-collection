@@ -1,0 +1,23 @@
+headers {
+  x-api-key: {{apiKey}}
+  Accept: application/json
+}
+
+auth {
+  mode: none
+}
+
+docs {
+  # Collection: qacodes-bruno-api-collection
+
+  Git-native API tests for **reqres.in** (`https://reqres.in/api`).
+
+  Shared across every request in this collection:
+
+  - The `x-api-key: {{apiKey}}` header, so no request hardcodes the key.
+  - The `Accept: application/json` header.
+
+  Select a target with `--env` (`local`, `staging`, `ci`). Every request
+  carries its own `tests` block with real assertions, so the run fails the
+  build on a broken contract.
+}

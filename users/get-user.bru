@@ -1,0 +1,40 @@
+meta {
+  name: Get User
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns the requested user id", function () {
+    const user = res.getBody().data;
+    expect(user).to.have.property("id");
+    expect(String(user.id)).to.equal(String(bru.getVar("userId") || bru.getEnvVar("userId")));
+  });
+
+  test("user has a well-formed email", function () {
+    const user = res.getBody().data;
+    expect(user).to.have.property("email");
+    expect(user.email).to.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+  });
+
+  test("user has first and last name fields", function () {
+    const user = res.getBody().data;
+    expect(user).to.have.property("first_name");
+    expect(user).to.have.property("last_name");
+  });
+}
+
+docs {
+  Fetches a single user by id (from the `userId` environment variable) and
+  asserts the `id` and `email` fields in the response body.
+}

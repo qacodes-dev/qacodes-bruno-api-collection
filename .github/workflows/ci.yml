@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bruno:
+    name: Run Bruno collection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API tests (headless)
+        run: >-
+          npx bru run
+          --env ci
+          --reporter-junit results/junit.xml
+          --reporter-html results/report.html
+        env:
+          # Mapped from GitHub Actions repository secrets so environments/ci.bru
+          # can read them via {{process.env.*}}. Never hardcoded in a request.
+          API_KEY: ${{ secrets.API_KEY }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bruno-reports
+          path: results/
+          if-no-files-found: warn

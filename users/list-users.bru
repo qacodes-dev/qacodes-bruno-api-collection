@@ -1,0 +1,49 @@
+meta {
+  name: List Users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/users?page=2
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 2
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("response is JSON", function () {
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("data is a non-empty array", function () {
+    const body = res.getBody();
+    expect(body.data).to.be.an("array").that.is.not.empty;
+  });
+
+  test("each user has an id and email", function () {
+    for (const user of res.getBody().data) {
+      expect(user).to.have.property("id");
+      expect(user).to.have.property("email");
+    }
+  });
+
+  test("pagination metadata is present", function () {
+    const body = res.getBody();
+    expect(body).to.have.property("page");
+    expect(body).to.have.property("total");
+  });
+}
+
+docs {
+  Fetches a paginated page of users and asserts a 200 with a non-empty
+  `data` array. Checks structure, not exact values, so the test survives
+  harmless changes to the seeded data.
+}

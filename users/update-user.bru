@@ -1,0 +1,41 @@
+meta {
+  name: Update User
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/users/{{userId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "morpheus",
+    "job": "zion resident"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("response echoes the updated job", function () {
+    expect(res.getBody().job).to.equal("zion resident");
+  });
+
+  test("server stamps an updatedAt timestamp", function () {
+    expect(res.getBody()).to.have.property("updatedAt");
+  });
+}
+
+docs {
+  Updates the user identified by `userId` with `PUT` and asserts the echoed
+  job plus the server-generated `updatedAt` timestamp.
+}

@@ -1,0 +1,21 @@
+{
+  "name": "qacodes-bruno-api-collection",
+  "version": "1.0.0",
+  "description": "Git-native API testing collection for reqres.in, built with Bruno and run headless via the Bruno CLI.",
+  "license": "MIT",
+  "author": "qa.codes",
+  "private": true,
+  "scripts": {
+    "test": "bru run --env local",
+    "test:users": "bru run users --env local",
+    "test:ci": "bru run --env ci --reporter-junit results/junit.xml --reporter-html results/report.html",
+    "report:junit": "bru run --env ci --reporter-junit results/junit.xml",
+    "report:html": "bru run --env ci --reporter-html results/report.html"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "^1.36.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

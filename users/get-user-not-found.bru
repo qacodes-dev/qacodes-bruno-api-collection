@@ -1,0 +1,26 @@
+meta {
+  name: Get User (not found)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/users/23
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 404 for a missing user", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("response body is empty", function () {
+    expect(res.getBody()).to.be.empty;
+  });
+}
+
+docs {
+  Negative case: requesting a non-existent user id returns 404 with an empty
+  body. Asserting the not-found path guards the error contract.
+}

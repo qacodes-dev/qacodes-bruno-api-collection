@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Generated reports
+results/
+!results/.gitkeep
+
+# Local, developer-specific environment (copied from local.bru.example)
+environments/local.bru
+
+# Secrets / local overrides
+.env
+.env.local
+
+# OS / editor cruft
+.DS_Store
+*.log

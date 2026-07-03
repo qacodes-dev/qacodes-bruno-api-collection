@@ -1,0 +1,59 @@
+meta {
+  name: Create User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Build the request body from a reviewable JSON fixture in data/,
+  // so the payload lives in git and shows up in diffs.
+  const fs = require("fs");
+  const path = require("path");
+  const fixturePath = path.join(bru.cwd(), "data", "new-user.json");
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+  bru.setVar("newUserName", fixture.name);
+  bru.setVar("newUserJob", fixture.job);
+}
+
+body:json {
+  {
+    "name": "{{newUserName}}",
+    "job": "{{newUserJob}}"
+  }
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("response echoes the sent name", function () {
+    expect(res.getBody().name).to.equal(bru.getVar("newUserName"));
+  });
+
+  test("response echoes the sent job", function () {
+    expect(res.getBody().job).to.equal(bru.getVar("newUserJob"));
+  });
+
+  test("server assigns an id and createdAt", function () {
+    const body = res.getBody();
+    expect(body).to.have.property("id");
+    expect(body).to.have.property("createdAt");
+  });
+}
+
+docs {
+  Creates a user from the `data/new-user.json` fixture and asserts a 201
+  plus that the response echoes the name and job we sent. The payload is a
+  static fixture so it is reviewable in a pull request.
+}

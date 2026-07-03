@@ -1,0 +1,51 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{loginEmail}}",
+    "password": "{{loginPassword}}"
+  }
+}
+
+script:post-response {
+  // Chain the returned token into a collection variable so later
+  // requests (e.g. posts/create-post) can reuse it without hardcoding.
+  if (res.getStatus() === 200 && res.getBody() && res.getBody().token) {
+    bru.setVar("token", res.getBody().token);
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("response body returns a token", function () {
+    const body = res.getBody();
+    expect(body).to.have.property("token");
+    expect(body.token).to.be.a("string").and.not.empty;
+  });
+
+  test("token was saved into a runtime variable", function () {
+    expect(bru.getVar("token")).to.equal(res.getBody().token);
+  });
+}
+
+docs {
+  Authenticates against reqres.in and saves the returned `token` into a
+  runtime variable with `bru.setVar`, so downstream requests reuse it.
+}
