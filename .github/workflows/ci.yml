@@ -23,10 +23,11 @@ jobs:
         run: npm ci
 
       - name: Run API tests (headless)
-        run: >-
-          npx bru run
-          --env ci
-          --reporter-junit results/junit.xml
+        run: |
+          mkdir -p results
+          npx bru run \
+          --env ci \
+          --reporter-junit results/junit.xml \
           --reporter-html results/report.html
         env:
           # Mapped from GitHub Actions repository secrets so environments/ci.bru

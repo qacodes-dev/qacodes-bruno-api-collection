@@ -1,8 +1,8 @@
 # Dependencies
 node_modules/
 
-# Generated reports
-results/
+# Generated reports (keep the directory, ignore its contents)
+results/*
 !results/.gitkeep
 
 # Local, developer-specific environment (copied from local.bru.example)
